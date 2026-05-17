@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Entreprise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    {% load static %}
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Inter', sans-serif;
+            padding-bottom: 100px;
+        }
+
+        .container {
+            max-width: 1200px; 
+        }
+
+        .main-header {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .main-title {
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        /* --- GRANDE CARTE DESIGN --- */
+        .app-card {
+            background: #9a0f0f20;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* --- LOGIQUE DU BACKGROUND --- */
+        .app-card.has-bg {
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat;
+            border: none;
+        }
+
+        /* Voile sombre pour lire le texte sur l'image */
+        .app-card.has-bg::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Assombrit l'image de 40% */
+            z-index: 0;
+        }
+
+        .app-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.134);
+        }
+
+        .app-icon-wrapper {
+            background: rgba(255, 255, 255, 0.266); 
+            width: 120px; 
+            height: 120px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            border: 1px solid #f1f1f1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-icon {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .app-name {
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            z-index: 2;
+            position: relative;
+            color: #1a1a1a;
+        }
+
+        /* Si la carte a un fond, le nom devient blanc */
+        .has-bg .app-name {
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn-launch {
+            background: #5851db;
+            background: linear-gradient(135deg, #5851db, #833ab4);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-launch:hover {
+            box-shadow: 0 10px 20px rgba(131, 58, 180, 0.3);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .admin-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a1a1a;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-header">
+            <h1 class="main-title">Catalogue d'Applications</h1>
+            <p class="text-muted">Sélectionnez un outil pour commencer votre travail</p>
+        </div>
+        
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-5">
+            {% for app in apps %}
+            <div class="col">
+                <!-- On ajoute l'image de fond ici dynamiquement -->
+                <div class="app-card {% if app.background %}has-bg{% endif %}" 
+                     style="{% if app.background %}background-image: url('{{ app.background.url }}');{% endif %}">
+
+                    <div class="app-icon-wrapper">
+                        {% if app.icon %}
+                            <img src="{{ app.icon.url }}" class="app-icon" alt="{{ app.name }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="app-name">{{ app.name }}</div>
+
+                    <a href="{{ app.url }}" target="_blank" class="btn btn-launch">Accéder au service</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="alert alert-light border-0 shadow-sm">
+                    Aucune application disponible pour le moment.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
+
+<!--<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail Officiel des Applications</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    {% load static %}
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    
+    <style>
+        :root {
+            /* Palette Couleurs Institutionnelles */
+            --primary-blue: #003366; /* Bleu Marine Officiel */
+            --secondary-blue: #1a5276;
+            --light-bg: #f2f5f8;
+            --text-dark: #1c1c1c;
+            --border-color: #d1d9e0;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+        }
+
+        /* --- NAVBAR SÉRIEUSE --- */
+        .navbar-gov {
+            background-color: #ffffff;
+            border-bottom: 3px solid var(--primary-blue);
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .gov-logo {
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.2rem;
+        }
+
+        .main-header {
+            padding: 50px 0;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+        }
+
+        /* --- CARTE PROFESSIONNELLE --- */
+        .app-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px; /* Moins arrondi pour faire plus sérieux */
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.2s ease-in-out;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .app-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 8px 16px rgba(0,51,102,0.1);
+            background-color: #fafbfc;
+        }
+
+        .app-icon-wrapper {
+            background: #ffffff;
+            width: 80px; 
+            height: 80px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #eee;
+            border-radius: 4px; /* Carré avec bords légers */
+        }
+
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .app-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+
+        /* --- BOUTON SOBRE --- */
+        .btn-launch {
+            background-color: var(--primary-blue);
+            border: none;
+            color: white;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: 0.2s;
+        }
+
+        .btn-launch:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+        }
+
+        .footer-info {
+            text-align: center;
+            padding: 40px 0;
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+
+        .admin-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de titre officielle --
+    <nav class="navbar-gov">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="gov-logo">
+                <span class="border-start border-4 border-primary ps-2">Portail Institutionnel</span>
+            </div>
+            <div class="small text-muted">République / Administration</div>
+        </div>
+    </nav>
+
+    <header class="main-header">
+        <div class="container text-center">
+            <h1 class="main-title">Catalogue des Services Numériques</h1>
+            <p class="lead text-muted">Accès centralisé aux outils et applications de l'administration</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 3 colonnes fixes sur grand écran --
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for app in apps %}
+            <div class="col">
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon-wrapper">
+                            {% if app.icon %}
+                                <img src="{{ app.icon.url }}" class="app-icon" alt="{{ app.name }}">
+                            {% else %}
+                                <img src="https://cdn-icons-png.flaticon.com/512/6009/6009864.png" class="app-icon" alt="default">
+                            {% endif %}
+                        </div>
+                        <div class="app-name">{{ app.name }}</div>
+                    </div>
+                    <a href="{{ app.url }}" target="_blank" class="btn btn-launch">Accéder au service</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">Aucun service répertorié pour le moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="footer-info">
+            <hr>
+            &copy; 2026 Direction des Systèmes d'Information - Tous droits réservés.
+            <br>
+            <a href="/admin" class="admin-link" target="_blank">Espace d'administration (RH)</a>
+        </div>
+    </div>
+
+</body>
+</html> -->
