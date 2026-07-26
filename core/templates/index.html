@@ -20,7 +20,12 @@
         }
 
         body{
-            background:#eef2f7;
+            background-color:#0f1b2d;
+            background-image:url("{% static 'page_background.jpg' %}");
+            background-size:100vw 100vh;
+            background-position:center center;
+            background-repeat:no-repeat;
+            background-attachment:fixed;
             font-family:'Poppins', sans-serif;
             min-height:100vh;
             padding:50px 20px 100px;
@@ -42,12 +47,12 @@
         .main-title{
             font-size:58px;
             font-weight:700;
-            color:#111827;
+            color:#231b45;
             margin-bottom:12px;
         }
 
         .main-subtitle{
-            color:#6b7280;
+            color:#000000;
             font-size:18px;
             font-weight:400;
         }
@@ -58,8 +63,9 @@
 
         .apps-grid{
             display:grid;
-            grid-template-columns:repeat(4,1fr);
-            gap:35px;
+            grid-template-columns:repeat(5,minmax(0,300px));
+            justify-content:center;
+            gap:32px;
         }
 
         /* =========================
@@ -78,16 +84,18 @@
             cursor:pointer;
 
             box-shadow:
-                0 10px 30px rgba(0,0,0,0.08);
+                0 10px 30px rgb(0, 0, 0);
 
-            border:1px solid rgba(255,255,255,0.4);
+            border:1.5px solid rgba(0, 0, 0, 0.84);
         }
 
         .app-card:hover{
             transform:translateY(-12px) scale(1.02);
 
             box-shadow:
-                0 25px 60px rgba(0,0,0,0.18);
+                0 25px 60px rgb(0, 0, 0);
+
+            border-color:rgba(0, 0, 0, 0.9);
         }
 
         /* =========================
@@ -95,8 +103,8 @@
         ========================= */
 
         .app-card.has-bg{
-            background-size:cover;
-            background-position:center;
+            background-size:var(--bg-fit, cover);
+            background-position:var(--bg-position, center center);
             background-repeat:no-repeat;
         }
 
@@ -132,7 +140,7 @@
 
             text-align:center;
 
-            padding:30px;
+            padding:150px 30px 145px;
         }
 
         /* =========================
@@ -140,9 +148,15 @@
         ========================= */
 
         .app-icon-wrapper{
+            position:absolute;
+            top:35px;
+            left:50%;
+            transform:translateX(-50%);
 
             width:130px;
             height:130px;
+            aspect-ratio:1 / 1;
+            flex-shrink:0;
 
             border-radius:30px;
 
@@ -151,18 +165,19 @@
             backdrop-filter:blur(14px);
 
             border:1px solid rgba(255,255,255,0.25);
+            overflow:hidden;
 
             display:flex;
             justify-content:center;
             align-items:center;
 
-            margin-bottom:30px;
+            margin-bottom:0;
 
             transition:0.3s;
         }
 
         .app-card:hover .app-icon-wrapper{
-            transform:scale(1.08);
+            transform:translateX(-50%) scale(1.08);
         }
 
         .app-icon{
@@ -176,10 +191,16 @@
         ========================= */
 
         .app-name{
+            position:absolute;
+            top:240px;
+            left:50%;
+            transform:translate(-50%, -50%);
+            width:calc(100% - 50px);
+
             font-size:34px;
             font-weight:700;
 
-            margin-bottom:30px;
+            margin-bottom:0;
 
             color:#111827;
 
@@ -196,12 +217,16 @@
         ========================= */
 
         .btn-launch{
+            position:absolute;
+            left:50%;
+            bottom:58px;
+            transform:translateX(-50%);
 
             background:
                 linear-gradient(
                     135deg,
-                    #7c3aed,
-                    #9333ea
+                    #1b2771,
+                    #525284
                 );
 
             color:white !important;
@@ -209,26 +234,28 @@
             border:none;
 
             padding:15px 35px;
+            min-width:220px;
 
             border-radius:16px;
 
             font-size:16px;
             font-weight:600;
+            white-space:nowrap;
 
             text-decoration:none;
 
             transition:0.3s ease;
 
             box-shadow:
-                0 10px 25px rgba(124,58,237,0.35);
+                0 10px 25px rgba(0, 0, 0, 0.35);
         }
 
         .btn-launch:hover{
 
-            transform:translateY(-3px);
+            transform:translate(-50%, -3px);
 
             box-shadow:
-                0 15px 35px rgba(124,58,237,0.5);
+                0 15px 35px rgba(0, 0, 0, 0.5);
         }
 
         /* =========================
@@ -249,10 +276,18 @@
                 RESPONSIVE
         ========================= */
 
-        @media(max-width:1400px){
+        @media(max-width:1650px){
 
             .apps-grid{
-                grid-template-columns:repeat(3,1fr);
+                grid-template-columns:repeat(4,minmax(0,300px));
+            }
+
+        }
+
+        @media(max-width:1280px){
+
+            .apps-grid{
+                grid-template-columns:repeat(3,minmax(0,300px));
             }
 
         }
@@ -260,7 +295,7 @@
         @media(max-width:992px){
 
             .apps-grid{
-                grid-template-columns:repeat(2,1fr);
+                grid-template-columns:repeat(2,minmax(0,300px));
             }
 
             .main-title{
@@ -272,7 +307,7 @@
         @media(max-width:768px){
 
             .apps-grid{
-                grid-template-columns:1fr;
+                grid-template-columns:minmax(0,300px);
             }
 
             .main-title{
@@ -281,6 +316,28 @@
 
             .app-card{
                 height:380px;
+            }
+
+            .card-content{
+                padding:120px 24px 120px;
+            }
+
+            .app-icon-wrapper{
+                top:28px;
+            }
+
+            .app-name{
+                top:215px;
+                width:calc(100% - 36px);
+                font-size:30px;
+            }
+
+            .btn-launch{
+                bottom:46px;
+                min-width:0;
+                width:100%;
+                max-width:260px;
+                padding:14px 22px;
             }
 
         }
@@ -312,9 +369,8 @@
         {% for app in apps %}
 
         <div class="app-card {% if app.background %}has-bg{% endif %}"
-
              {% if app.background %}
-             style="background-image:url('{{ app.background.url }}');"
+             style="background-image:url('{{ app.background.url }}'); --bg-fit:{{ app.bg_fit|default:'cover' }}; --bg-position:{{ app.bg_position|default:'center center' }};"
              {% endif %}>
 
             <div class="card-content">
